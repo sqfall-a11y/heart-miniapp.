@@ -1,54 +1,18 @@
 # heart.PROTOCOL_v2 — Telegram Mini App
 
-Это статическая Mini App по мотивам предоставленного видео. Она воспроизводит чёрный экран терминала, статус READY, кнопку секретного сообщения и анимированное сердце из многоязычных признаний.
+## Files
+- `index.html` — page structure and cache-busted asset links (`v=9`).
+- `style.css` — black terminal theme and responsive layout for phones.
+- `app.js` — reveal/restart behavior and animated heart made from 58 unique-language declarations.
 
-## 1. Опубликовать приложение (самый простой способ — GitHub Pages)
+## Publish on GitHub Pages
+1. In the repository root, replace `index.html`, `style.css`, and `app.js` with the files from this archive.
+2. Commit the changes to the branch configured for GitHub Pages.
+3. Wait for the Pages deployment, then open the site and refresh it.
+4. If the browser still shows an older page, open the site in a private tab once.
 
-1. Создайте аккаунт на https://github.com, если его ещё нет.
-2. Создайте новый **Public** репозиторий, например `heart-miniapp`.
-3. Загрузите в корень репозитория файлы `index.html`, `style.css`, `app.js`.
-4. Откройте **Settings → Pages**.
-5. В разделе **Build and deployment** выберите `Deploy from a branch`, ветку `main`, папку `/ (root)`, нажмите **Save**.
-6. Подождите публикации. GitHub покажет HTTPS-адрес вида `https://ВАШ-ЛОГИН.github.io/heart-miniapp/`. Откройте его на телефоне и проверьте.
+## Local visual preview
+Open `index.html?preview=1` in a browser to skip the intro and show the heart immediately.
 
-Можно использовать любой статический HTTPS-хостинг. Сервер и база данных для этой версии не нужны.
-
-## 2. Создать Telegram-бота
-
-1. В Telegram откройте официальный аккаунт **@BotFather**.
-2. Отправьте `/newbot`, задайте имя и username бота. Сохраните токен в надёжном месте — он не нужен этому фронтенду и его нельзя публиковать.
-3. Отправьте `/setmenubutton`, выберите созданного бота.
-4. Задайте текст кнопки, например `Открыть`, затем вставьте HTTPS-адрес GitHub Pages из шага 1.
-5. Откройте чат со своим ботом и нажмите кнопку меню возле поля ввода. Mini App должна открыться внутри Telegram.
-
-Если BotFather в вашем интерфейсе предлагает настройку Web App через `/mybots` → ваш бот → **Bot Settings** → **Menu Button**, используйте этот путь — названия пунктов могут немного отличаться.
-
-## 3. Проверка
-
-- Откройте опубликованный HTTPS-адрес в обычном браузере.
-- Дождитесь статуса `READY`.
-- Нажмите `СЕКРЕТНОЕ СООБЩЕНИЕ`: терминальный экран должен скрыться, а сердце постепенно собраться из слов.
-- Нажмите `ещё раз`, чтобы повторить анимацию.
-- Повторите проверку внутри Telegram на телефоне.
-
-## Важно о точности копии
-
-Видео позволяет восстановить видимую последовательность и общий стиль, но не раскрывает исходный исходный код, точный полный список фраз, исходный шрифт и все временные параметры. Поэтому это рабочая реконструкция по записи, а не гарантированно побитовая копия неизвестного оригинала. Список фраз и задержки можно корректировать в `app.js` и `style.css`.
-
-## Структура
-
-- `index.html` — разметка и подключение Telegram Web Apps SDK.
-- `style.css` — оформление и переходы.
-- `app.js` — статус загрузки, кнопки и построение сердца.
-
-
-## Версия 7
-Сердце строится как SVG в фиксированном viewBox 600×600. Поэтому геометрия сохраняет пропорции на iOS и Android. Ширина фраз измеряется перед размещением, чтобы надписи не накладывались друг на друга.
-
-
-## Версия 7
-Список содержит 47 разных языков: у каждого языка только одна фраза, без повторов. Форма — классическое романтическое сердце, не анатомическое. Надписи измеряются перед размещением в SVG, а геометрия использует фиксированную систему координат для одинаковых пропорций на iOS и Android.
-
-
-## Версия 8
-Фразы размещаются по горизонтальным сечениям параметрического контура классического сердца: две верхние доли, центральная выемка и заострённый низ формируются геометрией, а не заранее заданными ширинами строк.
+## Telegram
+The page is Telegram Web App compatible. Set the published HTTPS GitHub Pages URL as the Web App URL in BotFather. Never put a bot token in these public files.
