@@ -8,61 +8,63 @@
   const heartCloud = $('heartCloud');
   const againButton = $('againButton');
 
-  const phrases = [
-    'Nakupenda','Mahal kita','Volim te','Обичам те','T’estimo','Jag älskar dig',
-    'אני אוהב אותך','أحبك','Amo-te','愛してます','Eu te amo','S’ αγαπώ',
-    'Я тебя люблю','Seni seviyorum','Miluji tě','Kocham cię','Ik hou van jou',
-    'Je t’aime','Ti amo','Te amo','I love you','Ich liebe dich','Jeg elsker dig',
-    'Aš tave myliu','Ez te iubesc','люблю тебя','Я люблю тебя','사랑해','愛してる',
-    'אני אוהב אותך','أحبك','Volim te','Nakupenda','Mahal kita','T’estimo'
-  ];
-
-  // Each row is a horizontal line of words. The changing row widths create
-  // the two rounded lobes, central notch, wide shoulders and pointed base.
   const rows = [
-    { y: 7, spans: [[29, 46], [54, 71]] },
-    { y: 12, spans: [[20, 47], [53, 80]] },
-    { y: 17, spans: [[13, 87]] },
-    { y: 22, spans: [[9, 91]] },
-    { y: 27, spans: [[7, 93]] },
-    { y: 32, spans: [[6, 94]] },
-    { y: 37, spans: [[5, 95]] },
-    { y: 42, spans: [[5, 95]] },
-    { y: 47, spans: [[6, 94]] },
-    { y: 52, spans: [[8, 92]] },
-    { y: 57, spans: [[11, 89]] },
-    { y: 62, spans: [[15, 85]] },
-    { y: 67, spans: [[20, 80]] },
-    { y: 72, spans: [[25, 75]] },
-    { y: 77, spans: [[31, 69]] },
-    { y: 82, spans: [[37, 63]] },
-    { y: 87, spans: [[43, 57]] },
-    { y: 92, spans: [[47, 53]] }
+    { top: 5, width: 68, words: ['Nakupenda','Mahal kita'] },
+    { top: 9, width: 82, words: ['Volim te','Обичам те','T’estimo'] },
+    { top: 13, width: 92, words: ['אני אוהב אותך','أحبك','Jag älskar dig'] },
+    { top: 17, width: 96, words: ['Amo-te','愛してます','Eu te amo','S’ αγαπώ'] },
+    { top: 21, width: 98, words: ['Я тебя люблю','Miluji tě','Kocham cię','Ik hou van jou'] },
+    { top: 25, width: 100, words: ['Я тебя люблю','Seni seviyorum','愛してる','사랑해'] },
+    { top: 29, width: 100, words: ['Je t’aime','Ti amo','Te amo','I love you','Ich liebe dich'] },
+    { top: 33, width: 100, words: ['Mahal kita','Te iubesc','люблю тебя','Jeg elsker dig'] },
+    { top: 37, width: 100, words: ['Jag älskar dig','Volim te','Обичам те','T’estimo'] },
+    { top: 41, width: 100, words: ['Eu te amo','אני אוהב אותך','أحبك','S’ αγαπώ'] },
+    { top: 45, width: 100, words: ['Kocham cię','Ik hou van jou','Amo-te','愛してます'] },
+    { top: 49, width: 100, words: ['Je t’aime','Ti amo','Te amo','Я тебя люблю','Miluji tě'] },
+    { top: 53, width: 96, words: ['Aš tave myliu','Ez te iubesc','I love you','Ich liebe dich'] },
+    { top: 57, width: 92, words: ['Nakupenda','Mahal kita','Te iubesc','люблю тебя'] },
+    { top: 61, width: 86, words: ['Jag älskar dig','Volim te','Обичам те','T’estimo'] },
+    { top: 65, width: 78, words: ['愛してます','Eu te amo','אני אוהב אותך'] },
+    { top: 69, width: 70, words: ['Amo-te','S’ αγαπώ','أحبك'] },
+    { top: 73, width: 62, words: ['Miluji tě','Kocham cię','Ik hou van jou'] },
+    { top: 77, width: 54, words: ['愛してる','사랑해','Я люблю тебя'] },
+    { top: 81, width: 46, words: ['Te amo','Seni seviyorum'] },
+    { top: 85, width: 36, words: ['Je t’aime','Ti amo'] },
+    { top: 89, width: 27, words: ['I love you','Ich liebe dich'] }
   ];
 
   function buildHeart() {
     heartCloud.replaceChildren();
-    let phraseIndex = 0;
     let wordIndex = 0;
-
-    rows.forEach((row, rowIndex) => {
-      row.spans.forEach(([left, right]) => {
-        // Keep phrase spacing regular, like the reference frame.
-        const usableWidth = right - left;
-        const count = Math.max(1, Math.floor(usableWidth / 10.2));
-        for (let i = 0; i < count; i++) {
-          const word = document.createElement('span');
-          word.className = 'word' + (wordIndex % 9 === 0 ? ' white' : '');
-          word.textContent = phrases[phraseIndex++ % phrases.length];
-          const x = left + (i + 0.5) * usableWidth / count;
-          word.style.left = `${x}%`;
-          word.style.top = `${row.y}%`;
-          word.style.transitionDelay = `${Math.min(wordIndex * 12, 1500)}ms`;
-          heartCloud.appendChild(word);
-          wordIndex++;
-        }
+    rows.forEach((row) => {
+      const line = document.createElement('div');
+      line.className = 'heart-line';
+      line.style.top = `${row.top}%`;
+      line.style.width = `${row.width}%`;
+      line.style.left = '50%';
+      line.style.transform = 'translateX(-50%)';
+      line.style.position = 'absolute';
+      line.style.display = 'flex';
+      line.style.alignItems = 'center';
+      line.style.justifyContent = 'space-between';
+      line.style.gap = '2px';
+      line.style.whiteSpace = 'nowrap';
+      row.words.forEach((phrase) => {
+        const word = document.createElement('span');
+        word.className = 'word' + (wordIndex % 8 === 0 ? ' white' : '');
+        word.textContent = phrase;
+        word.style.transitionDelay = `${Math.min(wordIndex * 35, 1300)}ms`;
+        line.appendChild(word);
+        wordIndex++;
       });
+      heartCloud.appendChild(line);
     });
+    // The top two lobes are separated to form the central notch.
+    const topLine = heartCloud.querySelector('.heart-line');
+    if (topLine) {
+      topLine.style.width = '68%';
+      topLine.style.justifyContent = 'space-between';
+    }
   }
 
   function reveal() {
