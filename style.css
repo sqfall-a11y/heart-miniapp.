@@ -13,21 +13,31 @@ body { font-family: "Courier New", Courier, monospace; color: #ddd; }
 .reveal:active { transform: scale(.97); background: #d20d31; }
 .reveal:disabled { opacity: .5; cursor: default; }
 .hint { color: #777; font-size: 9px; margin-top: 10px !important; }
-.heart-stage { position: absolute; inset: 3% 1% 7%; display: grid; place-items: center; }
-.heart-cloud { width: min(96vw, 1050px); height: min(82svh, 740px); display: flex; flex-direction: column; justify-content: center; gap: clamp(7px, 1.15vh, 12px); }
-.heart-line { position: relative; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-around; gap: clamp(4px, .8vw, 10px); min-height: 1.25em; flex: 1 1 0; white-space: nowrap; }
-.heart-segment { display: flex; flex: 1 1 0; min-width: 0; align-items: center; justify-content: space-around; gap: clamp(3px, .55vw, 8px); white-space: nowrap; }
-.word { display: inline-block; flex: 0 0 auto; color: var(--red); font: 600 clamp(6px, 1.15vw, 13px)/1 "Courier New", Courier, monospace; white-space: nowrap; opacity: 0; transform: translateY(4px) scale(.96); transition: opacity .55s ease, transform .65s ease; user-select: none; }
-.word.visible { opacity: 1; transform: translateY(0) scale(1); }
-.word.white { color: var(--white); }
+ .heart-stage {
+  position: absolute; inset: 2% 0 7%;
+  display: grid; place-items: center;
+}
+.heart-cloud {
+  display: block; width: min(96vw, 720px); height: min(82svh, 900px);
+  overflow: visible; flex: none;
+}
+.heart-cloud svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.heart-word {
+  fill: var(--red); font-family: "Courier New", Courier, monospace;
+  font-weight: 600; text-anchor: middle; dominant-baseline: middle;
+  opacity: 0; transform-box: fill-box; transform-origin: center;
+  transform: scale(.88); transition: opacity .55s ease, transform .65s ease;
+}
+.heart-word.visible { opacity: 1; transform: scale(1); }
+.heart-word.white { fill: var(--white); }
 .again { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: transparent; color: #9c1a31; border: 1px solid #571020; padding: 8px 14px; font: 11px "Courier New", monospace; }
 [hidden] { display: none !important; }
 @keyframes terminal-in { to { opacity: 1; } }
+
 @media (max-width: 480px) {
-  .heart-stage { inset: 2% 1% 8%; }
-  .heart-cloud { width: 100%; height: 78svh; gap: clamp(7px, 1.05vh, 10px); }
-  .word { font-size: clamp(5.5px, 1.55vw, 7px); }
-  .heart-segment { gap: 2px; }
+  .heart-stage { inset: 1% 0 7%; }
+  .heart-cloud { width: min(98vw, 520px); height: 80svh; }
+  .again { bottom: max(14px, env(safe-area-inset-bottom)); }
 }
-@media (min-width: 700px) { .terminal { top: 39%; } .heart-cloud { gap: clamp(9px, 1.3vh, 15px); } }
+@media (min-width: 700px) { .terminal { top: 39%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
