@@ -1,6 +1,5 @@
 (() => {
   'use strict';
-
   const $ = (id) => document.getElementById(id);
   const statusValue = $('statusValue');
   const revealButton = $('revealButton');
@@ -9,53 +8,61 @@
   const heartCloud = $('heartCloud');
   const againButton = $('againButton');
 
-  // Повторяющиеся признания, как в ролике: короткие фразы на разных языках.
   const phrases = [
-    'I love you', 'Ich liebe dich', 'Je t’aime', 'Ti amo', 'Te amo',
-    'Я тебя люблю', 'Seni seviyorum', '愛してる', '사랑해', 'Я люблю тебя',
-    'Miluji tě', 'Kocham cię', 'Ik hou van jou', 'Amo-te', '愛してます',
-    'Ես քեզ սիրում եմ', 'אני אוהב אותך', 'أنا أحبك', 'Σ’ αγαπώ', 'Jag älskar dig',
-    'Volim te', 'Обичам те', 'T’estimo', 'Nakupenda', 'Mahal kita',
-    'Te iubesc', ' люблю тебя ', 'Jeg elsker dig', 'Aš tave myliu', 'Ez te iubesc'
+    'Nakupenda','Mahal kita','Volim te','Обичам те','T’estimo','Jag älskar dig',
+    'אני אוהב אותך','أحبك','Amo-te','愛してます','Eu te amo','S’ αγαπώ',
+    'Я тебя люблю','Seni seviyorum','Miluji tě','Kocham cię','Ik hou van jou',
+    'Je t’aime','Ti amo','Te amo','I love you','Ich liebe dich','Jeg elsker dig',
+    'Aš tave myliu','Ez te iubesc','люблю тебя','Я люблю тебя','사랑해','愛してる',
+    'אני אוהב אותך','أحبك','Volim te','Nakupenda','Mahal kita','T’estimo'
   ];
 
-  function heartPoints(count) {
-    // Точки внутри классической параметрической формы сердца.
-    const candidates = [];
-    const size = 190;
-    for (let y = -1.12; y <= 1.12; y += 0.045) {
-      for (let x = -1.12; x <= 1.12; x += 0.045) {
-        const xx = x * size / 2;
-        const yy = -y * size / 2;
-        const equation = Math.pow(xx * xx + yy * yy - size * size / 4, 3) - xx * xx * yy * yy * yy;
-        if (equation <= 0) candidates.push({ x, y });
-      }
-    }
-    // Сетка прореживается равномерно, чтобы слова не накладывались слишком сильно.
-    const step = Math.max(1, Math.floor(candidates.length / count));
-    const selected = candidates.filter((_, i) => i % step === 0).slice(0, count);
-    return selected;
-  }
+  // Each row is a horizontal line of words. The changing row widths create
+  // the two rounded lobes, central notch, wide shoulders and pointed base.
+  const rows = [
+    { y: 7, spans: [[29, 46], [54, 71]] },
+    { y: 12, spans: [[20, 47], [53, 80]] },
+    { y: 17, spans: [[13, 87]] },
+    { y: 22, spans: [[9, 91]] },
+    { y: 27, spans: [[7, 93]] },
+    { y: 32, spans: [[6, 94]] },
+    { y: 37, spans: [[5, 95]] },
+    { y: 42, spans: [[5, 95]] },
+    { y: 47, spans: [[6, 94]] },
+    { y: 52, spans: [[8, 92]] },
+    { y: 57, spans: [[11, 89]] },
+    { y: 62, spans: [[15, 85]] },
+    { y: 67, spans: [[20, 80]] },
+    { y: 72, spans: [[25, 75]] },
+    { y: 77, spans: [[31, 69]] },
+    { y: 82, spans: [[37, 63]] },
+    { y: 87, spans: [[43, 57]] },
+    { y: 92, spans: [[47, 53]] }
+  ];
 
   function buildHeart() {
     heartCloud.replaceChildren();
-    const cloudWidth = heartCloud.clientWidth;
-    const cloudHeight = heartCloud.clientHeight;
-    const points = heartPoints(145);
-    points.forEach((point, index) => {
-      const word = document.createElement('span');
-      word.className = 'word' + (index % 11 === 0 ? ' white' : '');
-      word.textContent = phrases[index % phrases.length];
-      // Координаты в процентах сохраняют форму на любом размере экрана.
-      word.style.left = `${50 + point.x * 43}%`;
-      word.style.top = `${48 - point.y * 43}%`;
-      word.style.transitionDelay = `${Math.min(index * 9, 1100)}ms`;
-      word.dataset.index = String(index);
-      heartCloud.appendChild(word);
+    let phraseIndex = 0;
+    let wordIndex = 0;
+
+    rows.forEach((row, rowIndex) => {
+      row.spans.forEach(([left, right]) => {
+        // Keep phrase spacing regular, like the reference frame.
+        const usableWidth = right - left;
+        const count = Math.max(1, Math.floor(usableWidth / 10.2));
+        for (let i = 0; i < count; i++) {
+          const word = document.createElement('span');
+          word.className = 'word' + (wordIndex % 9 === 0 ? ' white' : '');
+          word.textContent = phrases[phraseIndex++ % phrases.length];
+          const x = left + (i + 0.5) * usableWidth / count;
+          word.style.left = `${x}%`;
+          word.style.top = `${row.y}%`;
+          word.style.transitionDelay = `${Math.min(wordIndex * 12, 1500)}ms`;
+          heartCloud.appendChild(word);
+          wordIndex++;
+        }
+      });
     });
-    // Доступ к размерам нужен для пересчёта при смене ориентации.
-    heartCloud.dataset.width = String(cloudWidth);
-    heartCloud.dataset.height = String(cloudHeight);
   }
 
   function reveal() {
@@ -67,11 +74,9 @@
       heartStage.hidden = false;
       againButton.hidden = false;
       buildHeart();
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          heartCloud.querySelectorAll('.word').forEach((word) => word.classList.add('visible'));
-        });
-      });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        heartCloud.querySelectorAll('.word').forEach((word) => word.classList.add('visible'));
+      }));
     }, 480);
   }
 
@@ -86,17 +91,13 @@
 
   revealButton.addEventListener('click', reveal);
   againButton.addEventListener('click', restart);
-
-  // Telegram Web App: раскрываем приложение на весь экран, если оно открыто в Telegram.
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) {
     tg.ready();
     tg.expand();
-    try { tg.setHeaderColor('#000000'); } catch (_) { /* не поддерживается старой версией клиента */ }
-    try { tg.setBackgroundColor('#000000'); } catch (_) { /* не поддерживается старой версией клиента */ }
+    try { tg.setHeaderColor('#000000'); } catch (_) {}
+    try { tg.setBackgroundColor('#000000'); } catch (_) {}
   }
-
-  // Имитация короткой загрузки из исходного видео.
   window.setTimeout(() => {
     statusValue.textContent = 'READY';
     revealButton.disabled = false;
