@@ -8,63 +8,46 @@
   const heartCloud = $('heartCloud');
   const againButton = $('againButton');
 
+  // Row widths reproduce the two upper lobes, broad shoulders and pointed base.
   const rows = [
-    { top: 5, width: 68, words: ['Nakupenda','Mahal kita'] },
-    { top: 9, width: 82, words: ['Volim te','Обичам те','T’estimo'] },
-    { top: 13, width: 92, words: ['אני אוהב אותך','أحبك','Jag älskar dig'] },
-    { top: 17, width: 96, words: ['Amo-te','愛してます','Eu te amo','S’ αγαπώ'] },
-    { top: 21, width: 98, words: ['Я тебя люблю','Miluji tě','Kocham cię','Ik hou van jou'] },
-    { top: 25, width: 100, words: ['Я тебя люблю','Seni seviyorum','愛してる','사랑해'] },
-    { top: 29, width: 100, words: ['Je t’aime','Ti amo','Te amo','I love you','Ich liebe dich'] },
-    { top: 33, width: 100, words: ['Mahal kita','Te iubesc','люблю тебя','Jeg elsker dig'] },
-    { top: 37, width: 100, words: ['Jag älskar dig','Volim te','Обичам те','T’estimo'] },
-    { top: 41, width: 100, words: ['Eu te amo','אני אוהב אותך','أحبك','S’ αγαπώ'] },
-    { top: 45, width: 100, words: ['Kocham cię','Ik hou van jou','Amo-te','愛してます'] },
-    { top: 49, width: 100, words: ['Je t’aime','Ti amo','Te amo','Я тебя люблю','Miluji tě'] },
-    { top: 53, width: 96, words: ['Aš tave myliu','Ez te iubesc','I love you','Ich liebe dich'] },
-    { top: 57, width: 92, words: ['Nakupenda','Mahal kita','Te iubesc','люблю тебя'] },
-    { top: 61, width: 86, words: ['Jag älskar dig','Volim te','Обичам те','T’estimo'] },
-    { top: 65, width: 78, words: ['愛してます','Eu te amo','אני אוהב אותך'] },
-    { top: 69, width: 70, words: ['Amo-te','S’ αγαπώ','أحبك'] },
-    { top: 73, width: 62, words: ['Miluji tě','Kocham cię','Ik hou van jou'] },
-    { top: 77, width: 54, words: ['愛してる','사랑해','Я люблю тебя'] },
-    { top: 81, width: 46, words: ['Te amo','Seni seviyorum'] },
-    { top: 85, width: 36, words: ['Je t’aime','Ti amo'] },
-    { top: 89, width: 27, words: ['I love you','Ich liebe dich'] }
+    { w: 42, words: ['Nakupenda', 'Mahal kita'] },
+    { w: 60, words: ['Volim te', 'Обичам те', 'T’estimo', 'Jag älskar dig'] },
+    { w: 76, words: ['אני אוהב אותך', 'أحبك', 'Amo-te', '愛してます', 'Eu te amo', 'S’ αγαπώ'] },
+    { w: 88, words: ['Я тебя люблю', 'Seni seviyorum', 'Miluji tě', 'Kocham cię', 'Ik hou van jou', 'Je t’aime'] },
+    { w: 96, words: ['Ti amo', 'Te amo', 'I love you', 'Ich liebe dich', 'Jeg elsker dig', 'Aš tave myliu', 'Ez te iubesc'] },
+    { w: 100, words: ['Nakupenda', 'Mahal kita', 'Volim te', 'Обичам те', 'T’estimo', 'Jag älskar dig', 'Amo-te', '愛してます'] },
+    { w: 100, words: ['Eu te amo', 'S’ αγαπώ', 'Я тебя люблю', 'Seni seviyorum', 'Miluji tě', 'Kocham cię', 'Ik hou van jou', 'Je t’aime'] },
+    { w: 100, words: ['Ti amo', 'Te amo', 'I love you', 'Ich liebe dich', 'Jeg elsker dig', 'Aš tave myliu', 'Ez te iubesc', 'люблю тебя'] },
+    { w: 96, words: ['Я люблю тебя', '사랑해', '愛してる', 'אני אוהב אותך', 'أحبك', 'Volim te', 'Nakupenda'] },
+    { w: 88, words: ['Mahal kita', 'T’estimo', 'Jag älskar dig', 'Eu te amo', 'Amo-te', '愛してます'] },
+    { w: 78, words: ['S’ αγαπώ', 'Я тебя люблю', 'Seni seviyorum', 'Miluji tě', 'Kocham cię', 'Ik hou van jou'] },
+    { w: 66, words: ['Je t’aime', 'Ti amo', 'Te amo', 'I love you', 'Ich liebe dich'] },
+    { w: 54, words: ['Jeg elsker dig', 'Aš tave myliu', 'Ez te iubesc', 'люблю тебя'] },
+    { w: 42, words: ['Я люблю тебя', '사랑해', '愛してる'] },
+    { w: 30, words: ['Te amo', 'Seni seviyorum'] },
+    { w: 19, words: ['I love you'] }
   ];
 
   function buildHeart() {
     heartCloud.replaceChildren();
-    let wordIndex = 0;
-    rows.forEach((row) => {
+    let index = 0;
+    rows.forEach((row, rowIndex) => {
       const line = document.createElement('div');
       line.className = 'heart-line';
-      line.style.top = `${row.top}%`;
-      line.style.width = `${row.width}%`;
-      line.style.left = '50%';
-      line.style.transform = 'translateX(-50%)';
-      line.style.position = 'absolute';
-      line.style.display = 'flex';
-      line.style.alignItems = 'center';
-      line.style.justifyContent = 'space-between';
-      line.style.gap = '2px';
-      line.style.whiteSpace = 'nowrap';
+      line.style.width = `${row.w}%`;
+      line.style.setProperty('--count', row.words.length);
+      // A central gap on the first row makes the cleft between the heart lobes.
+      if (rowIndex === 0) line.style.width = '42%';
       row.words.forEach((phrase) => {
         const word = document.createElement('span');
-        word.className = 'word' + (wordIndex % 8 === 0 ? ' white' : '');
+        word.className = 'word' + (index % 9 === 0 ? ' white' : '');
         word.textContent = phrase;
-        word.style.transitionDelay = `${Math.min(wordIndex * 35, 1300)}ms`;
+        word.style.transitionDelay = `${Math.min(index * 24, 1200)}ms`;
         line.appendChild(word);
-        wordIndex++;
+        index++;
       });
       heartCloud.appendChild(line);
     });
-    // The top two lobes are separated to form the central notch.
-    const topLine = heartCloud.querySelector('.heart-line');
-    if (topLine) {
-      topLine.style.width = '68%';
-      topLine.style.justifyContent = 'space-between';
-    }
   }
 
   function reveal() {

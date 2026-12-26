@@ -25,17 +25,26 @@ body { font-family: "Courier New", Courier, monospace; color: #ddd; }
 .reveal:active { transform: scale(.97); background: #d20d31; }
 .reveal:disabled { opacity: .5; cursor: default; }
 .hint { color: #777; font-size: 9px; margin-top: 10px !important; }
-.heart-stage { position: absolute; inset: 2% 1% 2%; display: grid; place-items: center; }
-.heart-cloud { position: relative; width: min(98vw, 1120px); height: min(96svh, 820px); }
-.word {
-  display: inline-block; white-space: nowrap;
-  color: #a90922; font: 600 clamp(6px, 1.35vw, 15px) "Courier New", monospace;
-  text-shadow: none; opacity: 0;
-  transform: scale(.2); transition: opacity .55s ease, transform .8s cubic-bezier(.16,.8,.25,1);
+.heart-stage { position: absolute; inset: 3% 1% 5%; display: grid; place-items: center; }
+.heart-cloud {
+  position: relative; width: min(96vw, 1050px); height: min(82svh, 720px);
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(7px, 1.35vh, 13px);
+}
+.heart-line {
+  position: relative; left: 50%; transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  align-items: center; justify-items: center; height: clamp(12px, 2.7vh, 21px);
+}
+.heart-line .word {
+  display: block; width: 100%; min-width: 0; overflow: hidden;
+  text-align: center; white-space: nowrap; text-overflow: clip;
+  color: #a90922; font: 600 clamp(5px, 1.05vw, 10px) "Courier New", monospace;
+  line-height: 1; opacity: 0; transform: scale(.7);
+  transition: opacity .55s ease, transform .8s cubic-bezier(.16,.8,.25,1);
   user-select: none;
 }
-.word.visible { opacity: 1; transform: scale(1); }
-.word.white { color: #d8d0d0; }
+.heart-line .word.visible { opacity: 1; transform: scale(1); }
+.heart-line .word.white { color: #d8d0d0; }
 .again { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: transparent; color: #681020; border: 1px solid #351019; padding: 7px 12px; font: 10px "Courier New", monospace; }
 [hidden] { display: none !important; }
 @keyframes terminal-in { to { opacity: 1; } }
