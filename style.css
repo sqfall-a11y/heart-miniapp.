@@ -2,42 +2,60 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
 body { font-family: "Courier New", Courier, monospace; color: #ddd; }
-.screen { position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 480px; background: #000; overflow: hidden; padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom); }
-.terminal { position: absolute; top: 36%; left: 50%; width: min(90vw, 430px); transform: translate(-50%, -10%); font-size: clamp(10px, 2.8vw, 13px); line-height: 1.65; opacity: 0; animation: terminal-in .6s ease forwards; }
+.screen {
+  position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 480px;
+  background: #000; overflow: hidden;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+.terminal {
+  position: absolute; top: 36%; left: 50%; width: min(90vw, 430px);
+  transform: translate(-50%, -10%); font-size: clamp(10px, 2.8vw, 13px);
+  line-height: 1.65; opacity: 0; animation: terminal-in .6s ease forwards;
+}
 .terminal p { margin: 0 0 5px; }
 .system { color: #a51a30; text-shadow: 0 0 7px #5a0010; }
 .status { color: #ddd; }
 .status span { color: var(--green); font-weight: bold; }
 .intro { margin-top: 16px !important; color: #ddd; }
-.reveal { display: block; margin: 17px 0 10px; padding: 9px 13px; border: 0; background: #a90020; color: #fff; font: bold 11px "Courier New", monospace; letter-spacing: .4px; cursor: pointer; box-shadow: 0 0 12px #600013; transition: transform .15s, background .15s, opacity .2s; }
+.reveal {
+  display: block; margin: 17px 0 10px; padding: 9px 13px; border: 0;
+  background: #a90020; color: #fff; font: bold 11px "Courier New", monospace;
+  letter-spacing: .4px; cursor: pointer; box-shadow: 0 0 12px #600013;
+  transition: transform .15s, background .15s, opacity .2s;
+}
 .reveal:active { transform: scale(.97); background: #d20d31; }
 .reveal:disabled { opacity: .5; cursor: default; }
 .hint { color: #777; font-size: 9px; margin-top: 10px !important; }
- .heart-stage {
+.heart-stage {
   position: absolute; inset: 2% 0 7%;
   display: grid; place-items: center;
 }
 .heart-cloud {
-  display: block; width: min(96vw, 720px); height: min(82svh, 900px);
-  overflow: visible; flex: none;
+  display: block; width: min(96vw, 720px); max-height: 84svh;
+  aspect-ratio: 1 / 1; overflow: visible;
 }
 .heart-cloud svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .heart-word {
   fill: var(--red); font-family: "Courier New", Courier, monospace;
   font-weight: 600; text-anchor: middle; dominant-baseline: middle;
   opacity: 0; transform-box: fill-box; transform-origin: center;
-  transform: scale(.88); transition: opacity .55s ease, transform .65s ease;
+  transform: scale(.9); transition: opacity .55s ease, transform .65s ease;
 }
 .heart-word.visible { opacity: 1; transform: scale(1); }
 .heart-word.white { fill: var(--white); }
-.again { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: transparent; color: #9c1a31; border: 1px solid #571020; padding: 8px 14px; font: 11px "Courier New", monospace; }
+.again {
+  position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%;
+  transform: translateX(-50%); background: transparent; color: #9c1a31;
+  border: 1px solid #571020; padding: 8px 14px; font: 11px "Courier New", monospace;
+}
 [hidden] { display: none !important; }
 @keyframes terminal-in { to { opacity: 1; } }
-
 @media (max-width: 480px) {
-  .heart-stage { inset: 1% 0 7%; }
-  .heart-cloud { width: min(98vw, 520px); height: 80svh; }
+  .heart-stage { inset: 1% 0 8%; }
+  .heart-cloud { width: min(98vw, 520px); max-height: 82svh; }
   .again { bottom: max(14px, env(safe-area-inset-bottom)); }
 }
 @media (min-width: 700px) { .terminal { top: 39%; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
