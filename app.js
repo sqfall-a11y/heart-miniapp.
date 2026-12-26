@@ -7,45 +7,61 @@
   const heartStage = $('heartStage');
   const heartCloud = $('heartCloud');
   const againButton = $('againButton');
+  if (!statusValue || !revealButton || !terminal || !heartStage || !heartCloud || !againButton) {
+    console.error('Heart miniapp: required HTML element is missing.');
+    return;
+  }
 
-  // Row widths reproduce the two upper lobes, broad shoulders and pointed base.
+  // Top rows use two separate lobes; subsequent rows widen then taper to a point.
   const rows = [
-    { w: 42, words: ['Nakupenda', 'Mahal kita'] },
-    { w: 60, words: ['Volim te', 'Обичам те', 'T’estimo', 'Jag älskar dig'] },
-    { w: 76, words: ['אני אוהב אותך', 'أحبك', 'Amo-te', '愛してます', 'Eu te amo', 'S’ αγαπώ'] },
-    { w: 88, words: ['Я тебя люблю', 'Seni seviyorum', 'Miluji tě', 'Kocham cię', 'Ik hou van jou', 'Je t’aime'] },
-    { w: 96, words: ['Ti amo', 'Te amo', 'I love you', 'Ich liebe dich', 'Jeg elsker dig', 'Aš tave myliu', 'Ez te iubesc'] },
-    { w: 100, words: ['Nakupenda', 'Mahal kita', 'Volim te', 'Обичам те', 'T’estimo', 'Jag älskar dig', 'Amo-te', '愛してます'] },
-    { w: 100, words: ['Eu te amo', 'S’ αγαπώ', 'Я тебя люблю', 'Seni seviyorum', 'Miluji tě', 'Kocham cię', 'Ik hou van jou', 'Je t’aime'] },
-    { w: 100, words: ['Ti amo', 'Te amo', 'I love you', 'Ich liebe dich', 'Jeg elsker dig', 'Aš tave myliu', 'Ez te iubesc', 'люблю тебя'] },
-    { w: 96, words: ['Я люблю тебя', '사랑해', '愛してる', 'אני אוהב אותך', 'أحبك', 'Volim te', 'Nakupenda'] },
-    { w: 88, words: ['Mahal kita', 'T’estimo', 'Jag älskar dig', 'Eu te amo', 'Amo-te', '愛してます'] },
-    { w: 78, words: ['S’ αγαπώ', 'Я тебя люблю', 'Seni seviyorum', 'Miluji tě', 'Kocham cię', 'Ik hou van jou'] },
-    { w: 66, words: ['Je t’aime', 'Ti amo', 'Te amo', 'I love you', 'Ich liebe dich'] },
-    { w: 54, words: ['Jeg elsker dig', 'Aš tave myliu', 'Ez te iubesc', 'люблю тебя'] },
-    { w: 42, words: ['Я люблю тебя', '사랑해', '愛してる'] },
-    { w: 30, words: ['Te amo', 'Seni seviyorum'] },
-    { w: 19, words: ['I love you'] }
+    { segments: [{ w: 39, words: ['Nakupenda', 'Volim te'] }, { w: 39, words: ['Mahal kita', 'T’estimo'] }] },
+    { segments: [{ w: 45, words: ['Я тебя люблю', 'Amo-te', '愛してます'] }, { w: 45, words: ['Jag älskar dig', 'Eu te amo', 'أحبك'] }] },
+    { w: 70, words: ['Volim te', 'Обичам те', 'T’estimo', 'Jag älskar dig', 'Nakupenda'] },
+    { w: 84, words: ['אני אוהב אותך', 'Amo-te', '愛してます', 'Eu te amo', 'S’ αγαπώ', 'Я тебя люблю'] },
+    { w: 94, words: ['Seni seviyorum', 'Miluji tě', 'Kocham cię', 'Ik hou van jou', 'Je t’aime', 'Ti amo'] },
+    { w: 100, words: ['Te amo', 'I love you', 'Ich liebe dich', 'Jeg elsker dig', 'Aš tave myliu', 'Ez te iubesc'] },
+    { w: 100, words: ['Nakupenda', 'Mahal kita', 'Volim te', 'Обичам те', 'T’estimo', 'Jag älskar dig'] },
+    { w: 100, words: ['Amo-te', '愛してます', 'Eu te amo', 'S’ αγαπώ', 'Я тебя люблю', 'Seni seviyorum'] },
+    { w: 100, words: ['Miluji tě', 'Kocham cię', 'Ik hou van jou', 'Je t’aime', 'Ti amo', 'Te amo'] },
+    { w: 100, words: ['I love you', 'Ich liebe dich', 'Jeg elsker dig', 'Aš tave myliu', 'Ez te iubesc', 'люблю тебя'] },
+    { w: 96, words: ['Я люблю тебя', '사랑해', '愛してる', 'אני אוהב אותך', 'أحبك', 'Volim te'] },
+    { w: 90, words: ['Nakupenda', 'Mahal kita', 'T’estimo', 'Jag älskar dig', 'Обичам те'] },
+    { w: 82, words: ['Amo-te', '愛してます', 'Eu te amo', 'S’ αγαπώ', 'Я тебя люблю'] },
+    { w: 72, words: ['Seni seviyorum', 'Miluji tě', 'Kocham cię', 'Ik hou van jou'] },
+    { w: 62, words: ['Je t’aime', 'Ti amo', 'Te amo', 'I love you'] },
+    { w: 51, words: ['Ich liebe dich', 'Jeg elsker dig', 'Aš tave myliu'] },
+    { w: 40, words: ['Ez te iubesc', 'люблю тебя', 'Я люблю тебя'] },
+    { w: 29, words: ['사랑해', '愛してる'] },
+    { w: 18, words: ['I love you'] }
   ];
+
+  function makeWord(phrase, index) {
+    const word = document.createElement('span');
+    word.className = 'word' + (index % 9 === 0 ? ' white' : '');
+    word.textContent = phrase;
+    word.style.transitionDelay = `${Math.min(index * 28, 1400)}ms`;
+    return word;
+  }
 
   function buildHeart() {
     heartCloud.replaceChildren();
     let index = 0;
-    rows.forEach((row, rowIndex) => {
+    rows.forEach((row) => {
       const line = document.createElement('div');
       line.className = 'heart-line';
-      line.style.width = `${row.w}%`;
-      line.style.setProperty('--count', row.words.length);
-      // A central gap on the first row makes the cleft between the heart lobes.
-      if (rowIndex === 0) line.style.width = '42%';
-      row.words.forEach((phrase) => {
-        const word = document.createElement('span');
-        word.className = 'word' + (index % 9 === 0 ? ' white' : '');
-        word.textContent = phrase;
-        word.style.transitionDelay = `${Math.min(index * 24, 1200)}ms`;
-        line.appendChild(word);
-        index++;
-      });
+      if (row.segments) {
+        row.segments.forEach((segmentData) => {
+          const segment = document.createElement('div');
+          segment.className = 'heart-segment';
+          segment.style.flex = `0 0 ${segmentData.w}%`;
+          segmentData.words.forEach((phrase) => segment.appendChild(makeWord(phrase, index++)));
+          line.appendChild(segment);
+        });
+        line.style.width = '100%';
+      } else {
+        line.style.width = `${row.w}%`;
+        row.words.forEach((phrase) => line.appendChild(makeWord(phrase, index++)));
+      }
       heartCloud.appendChild(line);
     });
   }
@@ -86,5 +102,5 @@
   window.setTimeout(() => {
     statusValue.textContent = 'READY';
     revealButton.disabled = false;
-  }, 1700);
+  }, 900);
 })();
