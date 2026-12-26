@@ -14,106 +14,196 @@
   }
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  // One phrase per language. No language or translation is repeated.
-  // Rows are positioned inside a classic, stylized Valentine-heart silhouette.
-  const rows = [
-    { y: 112, segments: [
-      { x: 105, w: 165, words: [
-        { lang: 'English', phrase: 'I love you' },
-        { lang: 'French', phrase: 'Je t’aime' }
-      ]},
-      { x: 330, w: 165, words: [
-        { lang: 'Italian', phrase: 'Ti amo' },
-        { lang: 'Spanish', phrase: 'Te amo' }
-      ]}
-    ]},
-    { y: 151, segments: [
-      { x: 65, w: 205, words: [
-        { lang: 'German', phrase: 'Ich liebe dich' },
-        { lang: 'Russian', phrase: 'Я тебя люблю' }
-      ]},
-      { x: 330, w: 205, words: [
-        { lang: 'Portuguese', phrase: 'Eu te amo' },
-        { lang: 'Croatian', phrase: 'Volim te' }
-      ]}
-    ]},
-    { y: 190, w: 468, words: [
-      { lang: 'Japanese', phrase: '愛してる' },
-      { lang: 'Korean', phrase: '사랑해' },
-      { lang: 'Arabic', phrase: 'أحبك' },
-      { lang: 'Hebrew', phrase: 'אני אוהב אותך' },
-      { lang: 'Turkish', phrase: 'Seni seviyorum' }
-    ]},
-    { y: 229, w: 510, words: [
-      { lang: 'Filipino', phrase: 'Mahal kita' },
-      { lang: 'Swahili', phrase: 'Nakupenda' },
-      { lang: 'Swedish', phrase: 'Jag älskar dig' },
-      { lang: 'Polish', phrase: 'Kocham cię' },
-      { lang: 'Dutch', phrase: 'Ik hou van jou' }
-    ]},
-    { y: 268, w: 530, words: [
-      { lang: 'Bulgarian', phrase: 'Обичам те' },
-      { lang: 'Czech', phrase: 'Miluji tě' },
-      { lang: 'Lithuanian', phrase: 'Aš tave myliu' },
-      { lang: 'Romanian', phrase: 'Te iubesc' },
-      { lang: 'Greek', phrase: 'Σ’ αγαπώ' }
-    ]},
-    { y: 307, w: 530, words: [
-      { lang: 'Danish', phrase: 'Jeg elsker dig' },
-      { lang: 'Hungarian', phrase: 'Szeretlek' },
-      { lang: 'Finnish', phrase: 'Rakastan sinua' },
-      { lang: 'Norwegian', phrase: 'Jeg elsker deg' },
-      { lang: 'Icelandic', phrase: 'Ég elska þig' }
-    ]},
-    { y: 346, w: 510, words: [
-      { lang: 'Ukrainian', phrase: 'Я кохаю тебе' },
-      { lang: 'Basque', phrase: 'Maite zaitut' },
-      { lang: 'Estonian', phrase: 'Ma armastan sind' },
-      { lang: 'Latvian', phrase: 'Es tevi mīlu' },
-      { lang: 'Albanian', phrase: 'Të dua' }
-    ]},
-    { y: 385, w: 474, words: [
-      { lang: 'Armenian', phrase: 'Ես քեզ սիրում եմ' },
-      { lang: 'Georgian', phrase: 'მიყვარხარ' },
-      { lang: 'Azerbaijani', phrase: 'Mən səni sevirəm' },
-      { lang: 'Vietnamese', phrase: 'Anh yêu em' }
-    ]},
-    { y: 424, w: 420, words: [
-      { lang: 'Indonesian', phrase: 'Aku cinta kamu' },
-      { lang: 'Malay', phrase: 'Saya cinta padamu' },
-      { lang: 'Thai', phrase: 'ฉันรักคุณ' },
-      { lang: 'Hindi', phrase: 'मैं तुमसे प्यार करता हूँ' }
-    ]},
-    { y: 463, w: 350, words: [
-      { lang: 'Bengali', phrase: 'আমি তোমাকে ভালোবাসি' },
-      { lang: 'Urdu', phrase: 'میں تم سے محبت کرتا ہوں' },
-      { lang: 'Persian', phrase: 'دوستت دارم' }
-    ]},
-    { y: 502, w: 260, words: [
-      { lang: 'Maltese', phrase: 'Inħobbok' },
-      { lang: 'Luxembourgish', phrase: 'Ech hunn dech gär' }
-    ]},
-    { y: 541, w: 150, words: [
-      { lang: 'Hawaiian', phrase: 'Aloha wau iā ʻoe' }
-    ]}
-  ];
-
-  // Guard against accidental duplicate languages or identical translations.
-  const seenLanguages = new Set();
-  const seenPhrases = new Set();
-  rows.forEach((row) => {
-    const groups = row.segments || [row];
-    groups.forEach((group) => {
-      group.words = group.words.filter(({ lang, phrase }) => {
-        const languageKey = lang.toLocaleLowerCase();
-        const phraseKey = phrase.normalize('NFC').toLocaleLowerCase();
-        if (seenLanguages.has(languageKey) || seenPhrases.has(phraseKey)) return false;
-        seenLanguages.add(languageKey);
-        seenPhrases.add(phraseKey);
-        return true;
-      });
-    });
-  });
+  const phrases = [
+  {
+    "lang": "English",
+    "phrase": "I love you"
+  },
+  {
+    "lang": "French",
+    "phrase": "Je t’aime"
+  },
+  {
+    "lang": "Italian",
+    "phrase": "Ti amo"
+  },
+  {
+    "lang": "Spanish",
+    "phrase": "Te amo"
+  },
+  {
+    "lang": "German",
+    "phrase": "Ich liebe dich"
+  },
+  {
+    "lang": "Russian",
+    "phrase": "Я тебя люблю"
+  },
+  {
+    "lang": "Portuguese",
+    "phrase": "Eu te amo"
+  },
+  {
+    "lang": "Croatian",
+    "phrase": "Volim te"
+  },
+  {
+    "lang": "Japanese",
+    "phrase": "愛してる"
+  },
+  {
+    "lang": "Korean",
+    "phrase": "사랑해"
+  },
+  {
+    "lang": "Arabic",
+    "phrase": "أحبك"
+  },
+  {
+    "lang": "Hebrew",
+    "phrase": "אני אוהב אותך"
+  },
+  {
+    "lang": "Turkish",
+    "phrase": "Seni seviyorum"
+  },
+  {
+    "lang": "Filipino",
+    "phrase": "Mahal kita"
+  },
+  {
+    "lang": "Swahili",
+    "phrase": "Nakupenda"
+  },
+  {
+    "lang": "Swedish",
+    "phrase": "Jag älskar dig"
+  },
+  {
+    "lang": "Polish",
+    "phrase": "Kocham cię"
+  },
+  {
+    "lang": "Dutch",
+    "phrase": "Ik hou van jou"
+  },
+  {
+    "lang": "Bulgarian",
+    "phrase": "Обичам те"
+  },
+  {
+    "lang": "Czech",
+    "phrase": "Miluji tě"
+  },
+  {
+    "lang": "Lithuanian",
+    "phrase": "Aš tave myliu"
+  },
+  {
+    "lang": "Romanian",
+    "phrase": "Te iubesc"
+  },
+  {
+    "lang": "Greek",
+    "phrase": "Σ’ αγαπώ"
+  },
+  {
+    "lang": "Danish",
+    "phrase": "Jeg elsker dig"
+  },
+  {
+    "lang": "Hungarian",
+    "phrase": "Szeretlek"
+  },
+  {
+    "lang": "Finnish",
+    "phrase": "Rakastan sinua"
+  },
+  {
+    "lang": "Norwegian",
+    "phrase": "Jeg elsker deg"
+  },
+  {
+    "lang": "Icelandic",
+    "phrase": "Ég elska þig"
+  },
+  {
+    "lang": "Ukrainian",
+    "phrase": "Я кохаю тебе"
+  },
+  {
+    "lang": "Basque",
+    "phrase": "Maite zaitut"
+  },
+  {
+    "lang": "Estonian",
+    "phrase": "Ma armastan sind"
+  },
+  {
+    "lang": "Latvian",
+    "phrase": "Es tevi mīlu"
+  },
+  {
+    "lang": "Albanian",
+    "phrase": "Të dua"
+  },
+  {
+    "lang": "Armenian",
+    "phrase": "Ես քեզ սիրում եմ"
+  },
+  {
+    "lang": "Georgian",
+    "phrase": "მიყვარხარ"
+  },
+  {
+    "lang": "Azerbaijani",
+    "phrase": "Mən səni sevirəm"
+  },
+  {
+    "lang": "Vietnamese",
+    "phrase": "Anh yêu em"
+  },
+  {
+    "lang": "Indonesian",
+    "phrase": "Aku cinta kamu"
+  },
+  {
+    "lang": "Malay",
+    "phrase": "Saya cinta padamu"
+  },
+  {
+    "lang": "Thai",
+    "phrase": "ฉันรักคุณ"
+  },
+  {
+    "lang": "Hindi",
+    "phrase": "मैं तुमसे प्यार करता हूँ"
+  },
+  {
+    "lang": "Bengali",
+    "phrase": "আমি তোমাকে ভালোবাসি"
+  },
+  {
+    "lang": "Urdu",
+    "phrase": "میں تم سے محبت کرتا ہوں"
+  },
+  {
+    "lang": "Persian",
+    "phrase": "دوستت دارم"
+  },
+  {
+    "lang": "Maltese",
+    "phrase": "Inħobbok"
+  },
+  {
+    "lang": "Luxembourgish",
+    "phrase": "Ech hunn dech gär"
+  },
+  {
+    "lang": "Hawaiian",
+    "phrase": "Aloha wau iā ʻoe"
+  }
+];
 
   function svgNode(name, attrs = {}) {
     const node = document.createElementNS(SVG_NS, name);
@@ -121,42 +211,95 @@
     return node;
   }
 
-  function addTextRow(svg, y, x, width, entries, context, state) {
-    if (!entries.length) return;
-    const phrases = entries.map((entry) => entry.phrase);
-    const baseFont = 17;
-    const gap = 11;
-    context.font = `600 ${baseFont}px "Courier New", monospace`;
-    const baseWidths = phrases.map((phrase) => context.measureText(phrase).width);
-    const naturalWidth = baseWidths.reduce((sum, item) => sum + item, 0) + gap * (phrases.length - 1);
-    const scale = Math.min(1, width / naturalWidth);
-    const fontSize = Math.max(10, baseFont * scale);
-    context.font = `600 ${fontSize}px "Courier New", monospace`;
-    const widths = phrases.map((phrase) => context.measureText(phrase).width);
-    const totalTextWidth = widths.reduce((sum, item) => sum + item, 0);
-    const actualGap = phrases.length > 1
-      ? Math.max(3, Math.min(12, (width - totalTextWidth) / (phrases.length - 1)))
-      : 0;
-    const total = totalTextWidth + actualGap * (phrases.length - 1);
-    let cursor = x + (width - total) / 2;
+  // Build a real Valentine-heart outline from a sampled parametric curve.
+  // Horizontal scan lines are clipped to that outline, creating the two lobes,
+  // center notch, rounded sides and pointed bottom (not a triangle of fixed rows).
+  function heartPolygon() {
+    const points = [];
+    const count = 900;
+    for (let i = 0; i < count; i += 1) {
+      const t = (i / count) * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t)
+        - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      points.push({
+        x: 300 + x * 15.0,
+        y: 95 + (11.9233 - y) * 15.8
+      });
+    }
+    return points;
+  }
 
-    phrases.forEach((phrase, localIndex) => {
-      const phraseWidth = widths[localIndex];
+  function scanlineIntervals(points, y) {
+    const crossings = [];
+    for (let i = 0; i < points.length; i += 1) {
+      const a = points[i];
+      const b = points[(i + 1) % points.length];
+      if ((a.y <= y && b.y > y) || (b.y <= y && a.y > y)) {
+        crossings.push(a.x + ((y - a.y) * (b.x - a.x)) / (b.y - a.y));
+      }
+    }
+    crossings.sort((a, b) => a - b);
+    const intervals = [];
+    for (let i = 0; i + 1 < crossings.length; i += 2) {
+      if (crossings[i + 1] - crossings[i] > 24) {
+        intervals.push([crossings[i], crossings[i + 1]]);
+      }
+    }
+    return intervals;
+  }
+
+  function fitTextGroup(svg, y, left, right, entries, context, state) {
+    if (!entries.length) return 0;
+    const available = right - left;
+    const gap = 7;
+    const minimumFont = 10;
+    let fontSize = 14;
+    context.font = `600 ${fontSize}px "Courier New", monospace`;
+
+    // Take as many consecutive phrases as safely fit in this heart segment.
+    let chosen = [];
+    let widths = [];
+    for (let i = 0; i < entries.length; i += 1) {
+      const candidate = [...chosen, entries[i]];
+      const candidateWidths = candidate.map((item) => context.measureText(item.phrase).width);
+      const natural = candidateWidths.reduce((sum, width) => sum + width, 0)
+        + gap * (candidate.length - 1);
+      const scaledFont = fontSize * Math.min(1, available / natural);
+      if (scaledFont < minimumFont) break;
+      chosen = candidate;
+      widths = candidateWidths;
+    }
+    if (!chosen.length) return 0;
+
+    const naturalWidth = widths.reduce((sum, width) => sum + width, 0)
+      + gap * (chosen.length - 1);
+    const scale = Math.min(1, available / naturalWidth);
+    fontSize *= scale;
+    context.font = `600 ${fontSize}px "Courier New", monospace`;
+    widths = chosen.map((item) => context.measureText(item.phrase).width);
+    const total = widths.reduce((sum, width) => sum + width, 0)
+      + gap * (chosen.length - 1);
+    let cursor = left + (available - total) / 2;
+
+    chosen.forEach((entry, index) => {
+      const width = widths[index];
       const text = svgNode('text', {
-        x: cursor + phraseWidth / 2,
+        x: cursor + width / 2,
         y,
         'font-size': fontSize,
-        class: `heart-word${state.index % 8 === 0 ? ' white' : ''}`,
+        class: `heart-word${state.index % 9 === 0 ? ' white' : ''}`,
         'text-anchor': 'middle',
         'dominant-baseline': 'middle',
-        'aria-label': `${entries[localIndex].lang}: ${phrase}`
+        'aria-label': `${entry.lang}: ${entry.phrase}`
       });
-      text.textContent = phrase;
-      text.style.transitionDelay = `${Math.min(state.index * 22, 1250)}ms`;
+      text.textContent = entry.phrase;
+      text.style.transitionDelay = `${Math.min(state.index * 24, 1400)}ms`;
       svg.appendChild(text);
-      cursor += phraseWidth + actualGap;
+      cursor += width + gap;
       state.index += 1;
     });
+    return chosen.length;
   }
 
   function buildHeart() {
@@ -167,21 +310,32 @@
       'aria-label': 'Классическое сердце из признаний на разных языках',
       preserveAspectRatio: 'xMidYMid meet'
     });
-
-    // A soft, symmetric Valentine-heart silhouette defines the text area.
-    // The top row is split into two lobes, leaving the characteristic notch.
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
-    const state = { index: 0 };
+    const outline = heartPolygon();
+    const segments = [];
 
-    rows.forEach((row) => {
-      if (row.segments) {
-        row.segments.forEach((segment) => addTextRow(svg, row.y, segment.x, segment.w, segment.words, context, state));
-      } else {
-        const x = (600 - row.w) / 2;
-        addTextRow(svg, row.y, x, row.w, row.words, context, state);
-      }
-    });
+    for (let y = 122; y <= 500; y += 27) {
+      scanlineIntervals(outline, y).forEach(([left, right]) => {
+        if (right - left >= 70) segments.push({ y, left: left + 2, right: right - 2 });
+      });
+    }
+
+    // Allocate all phrases across the full silhouette, including its lower point.
+    // Narrow segments receive the shortest phrases; wide middle rows hold more.
+    context.font = '600 14px "Courier New", monospace';
+    const remaining = [...phrases].sort((a, b) =>
+      context.measureText(b.phrase).width - context.measureText(a.phrase).width
+    );
+    const quotaPlan = [3, 4, 4, 4, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1];
+    let cursor = 0;
+    segments
+      .sort((a, b) => (b.right - b.left) - (a.right - a.left))
+      .forEach((segment, index) => {
+        const group = remaining.slice(cursor, cursor + quotaPlan[index]);
+        cursor += group.length;
+        fitTextGroup(svg, segment.y, segment.left, segment.right, group, context, { index: cursor - group.length });
+      });
 
     heartCloud.appendChild(svg);
   }
